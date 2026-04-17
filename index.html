@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="main" id="main-app">
+      <header class="header">
+        <a href="#" class="logo" data-view="home">
+          <img src="./logo.jpg" alt="Quiz Logo" class="logo-img" />
+          <img
+            src="./logotruong.jpg"
+            alt="Logo trường"
+            class="logo-img school-logo"
+          />
+          <span>Quiz</span>
+        </a>
+
+        <nav class="navbar">
+          <a href="#" class="active" data-view="home" id="home-nav-link"
+            >Trang chủ</a
+          >
+          <a href="#" data-view="history" id="history-nav-link">Lịch sử</a>
+          <a href="#" data-view="search" id="quiz-nav-link">Làm quiz</a>
+          <a
+            href="#"
+            data-view="teacher-settings"
+            id="teacher-area-link"
+            class="hidden"
+            >Giáo viên</a
+          >
+          <a
+            href="#"
+            data-view="admin-teachers"
+            id="admin-area-link"
+            class="hidden"
+            >Quản trị viên</a
+          >
+          <button type="button" id="navbar-auth-btn" class="nav-action-btn">
+            Đăng nhập
+          </button>
+        </nav>
+      </header>
+
+      <section class="quiz-section" id="quiz-section">
+        <div class="quiz-box">
+          <h1>Quiz</h1>
+          <div class="quiz-header">
+            <span id="quiz-website-title">Quiz</span>
+            <span class="header-score">Điểm: 0 / 0</span>
+          </div>
+
+          <h2 class="question-text"></h2>
+          <div class="option-list"></div>
+
+          <div class="quiz-footer">
+            <span class="question-total">1 / 1</span>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div class="quiz-actions" id="quiz-actions">
+            <button class="goHome-btn">Về trang chủ</button>
+          </div>
+          <h2>Kết quả</h2>
+          <div class="percentage-container">
+            <div class="circular-progress">
+              <span class="progress-value">0%</span>
+            </div>
+            <span class="score-text">Điểm của bạn</span>
+          </div>
+
+          <div class="result-summary-grid" id="result-summary-grid"></div>
+          <div class="result-analysis" id="result-analysis"></div>
+          <div class="result-review-list" id="result-review-list"></div>
+          <div class="result-recommendations" id="result-recommendations"></div>
+        </div>
+      </section>
+
+      <section class="content-shell">
+        <section class="pages">
+          <section class="page-view active" id="view-home">
+            <div class="page-section">
+              <div class="hero-center">
+                <h1>Quiz</h1>
+              </div>
+
+              <div class="quiz-carousel-container">
+                <div class="quiz-carousel">
+                  <div class="quiz-image-card">
+                    <img src="./quiz1.jpg" alt="Quiz 1" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz2.jpg" alt="Quiz 2" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz3.jpg" alt="Quiz 3" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz4.jpg" alt="Quiz 4" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz1.jpg" alt="Quiz 1" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz2.jpg" alt="Quiz 2" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz3.jpg" alt="Quiz 3" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz4.jpg" alt="Quiz 4" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-carousel-container">
+                <div class="quiz-carousel reverse">
+                  <div class="quiz-image-card">
+                    <img src="./quiz4.jpg" alt="Quiz 4" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz3.jpg" alt="Quiz 3" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz2.jpg" alt="Quiz 2" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz1.jpg" alt="Quiz 1" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz4.jpg" alt="Quiz 4" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz3.jpg" alt="Quiz 3" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz2.jpg" alt="Quiz 2" />
+                  </div>
+                  <div class="quiz-image-card">
+                    <img src="./quiz1.jpg" alt="Quiz 1" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="home-filter-row">
+                <div class="home-filter-card">
+                  <h3>Chọn môn học</h3>
+                  <div id="home-subject-buttons" class="chip-list"></div>
+                </div>
+                <div class="home-filter-card">
+                  <h3>Chọn lớp</h3>
+                  <div id="home-class-buttons" class="chip-list"></div>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <h3>Quiz hiện có</h3>
+                <div id="home-quiz-list" class="result-list">
+                  Chưa có quiz nào.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-history">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Lịch sử</h1>
+                </div>
+              </div>
+              <div class="panel-card">
+                <div id="history-list" class="result-list">
+                  Chưa có lịch sử nào.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-search">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Làm quiz</h1>
+                  <p>Chọn môn học, lớp rồi mở bài quiz muốn làm</p>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <h3>Bộ lọc</h3>
+                <form
+                  id="student-filter-form"
+                  class="form-grid search-form-grid"
+                >
+                  <select id="student-subject-filter">
+                    <option value="">Chọn môn học</option>
+                  </select>
+                  <select id="student-class-filter">
+                    <option value="">Chọn lớp</option>
+                  </select>
+                  <button type="submit" class="primary-btn">
+                    Hiển thị quiz
+                  </button>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <h3>Quiz phù hợp</h3>
+                <div id="student-quiz-list" class="result-list">
+                  Chưa có quiz phù hợp.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view auth-page" id="view-auth">
+            <div class="page-section auth-page-shell">
+              <div class="wrapper" id="auth-wrapper">
+                <div class="form-wrapper sign-in">
+                  <form id="login-form">
+                    <h2>Đăng nhập</h2>
+
+                    <div class="input-group">
+                      <input type="email" id="login-email" required />
+                      <label>Nhập địa chỉ email</label>
+                    </div>
+                    <div class="input-group">
+                      <input type="password" id="login-password" required />
+                      <label>Nhập mật khẩu</label>
+                    </div>
+                    <button type="submit">Đăng nhập</button>
+                    <div class="signUp-link">
+                      <p>
+                        Chưa có tài khoản giáo viên?
+                        <a href="#" id="show-sign-up">Đăng ký</a>
+                      </p>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="form-wrapper sign-up">
+                  <form id="register-form">
+                    <h2>Đăng ký</h2>
+                    <p class="auth-note">Đăng ký tài khoản giáo viên</p>
+                    <div class="input-group">
+                      <input type="email" id="register-email" required />
+                      <label>Nhập địa chỉ email</label>
+                    </div>
+                    <div class="input-group">
+                      <input type="password" id="register-password" required />
+                      <label>Tạo mật khẩu</label>
+                    </div>
+                    <div class="input-group">
+                      <input type="text" id="register-last-name" required />
+                      <label>Nhập họ</label>
+                    </div>
+                    <div class="input-group">
+                      <input type="text" id="register-first-name" required />
+                      <label>Nhập tên</label>
+                    </div>
+                    <button type="submit">Đăng ký</button>
+                    <div class="signUp-link">
+                      <p>
+                        Đã có tài khoản?
+                        <a href="#" id="show-sign-in">Đăng nhập</a>
+                      </p>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-teacher-settings">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Giáo viên</h1>
+                  <p id="teacher-greeting"></p>
+                </div>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab active" data-view="teacher-settings">
+                  Cài đặt
+                </button>
+                <button class="dash-tab" data-view="teacher-library">
+                  Thư viện quiz
+                </button>
+                <button class="dash-tab" data-view="teacher-results">
+                  Học sinh làm quiz
+                </button>
+                <button class="dash-tab" data-view="teacher-support">
+                  Hỗ trợ với Admin
+                </button>
+              </div>
+              <div class="panel-card">
+                <h3>Cài đặt quiz</h3>
+                <form id="quiz-settings-form" class="form-grid">
+                  <input
+                    type="text"
+                    id="quiz-title"
+                    placeholder="Tên bài quiz"
+                    required
+                  />
+                  <select id="quiz-subject" required></select>
+                  <select id="quiz-class" required></select>
+
+                  <button type="submit" class="primary-btn">Lưu quiz</button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-teacher-questions">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Thêm câu hỏi</h1>
+                </div>
+              </div>
+              <div class="fixed-action-buttons">
+                <button id="create-new-question-btn" class="primary-btn">
+                  Tạo câu mới
+                </button>
+                <button id="publish-quiz-btn" class="primary-btn">
+                  Xuất quiz
+                </button>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab" data-view="teacher-settings">
+                  Cài đặt
+                </button>
+                <button class="dash-tab active" data-view="teacher-questions">
+                  Thêm câu hỏi
+                </button>
+                <button class="dash-tab" data-view="teacher-library">
+                  Thư viện quiz
+                </button>
+                <button class="dash-tab" data-view="teacher-results">
+                  Học sinh làm quiz
+                </button>
+                <button class="dash-tab" data-view="teacher-support">
+                  Hỗ trợ với Admin
+                </button>
+              </div>
+              <div class="panel-card">
+                <h3>Chọn loại nhập</h3>
+                <select id="question-input-mode">
+                  <option value="manual">Nhập thủ công</option>
+                  <option value="bulk">Nhập tự động</option>
+                </select>
+              </div>
+              <div id="manual-question-fields" class="panel-card">
+                <h3>Nhập thủ công</h3>
+                <div
+                  id="questions-container"
+                  class="questions-forms-container"
+                ></div>
+              </div>
+              <div id="bulk-question-fields" class="panel-card hidden">
+                <h3>Nhập tự động</h3>
+                <textarea
+                  id="bulk-question-input"
+                  rows="20"
+                  placeholder="Nhập theo định dạng:&#10;Câu hỏi 1&#10;Đáp án A&#10;Đáp án B&#10;Đáp án C&#10;Đáp án D&#10;Câu hỏi 2&#10;..."
+                  style="width: 100%; min-height: 400px"
+                ></textarea>
+                <div id="bulk-input-hint"></div>
+                <button id="switch-bulk-to-manual-btn" class="primary-btn">
+                  Nhập tự động
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-teacher-library">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Thư viện quiz</h1>
+                </div>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab" data-view="teacher-settings">
+                  Cài đặt
+                </button>
+                <button class="dash-tab active" data-view="teacher-library">
+                  Thư viện quiz
+                </button>
+                <button class="dash-tab" data-view="teacher-results">
+                  Học sinh làm quiz
+                </button>
+                <button class="dash-tab" data-view="teacher-support">
+                  Hỗ trợ với Admin
+                </button>
+              </div>
+              <div class="panel-card">
+                <div id="teacher-library-list" class="result-list">
+                  Chưa có quiz nào
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-teacher-results">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Học sinh làm quiz</h1>
+                </div>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab" data-view="teacher-settings">
+                  Cài đặt
+                </button>
+                <button class="dash-tab" data-view="teacher-library">
+                  Thư viện quiz
+                </button>
+                <button class="dash-tab active" data-view="teacher-results">
+                  Học sinh làm quiz
+                </button>
+                <button class="dash-tab" data-view="teacher-support">
+                  Hỗ trợ với Admin
+                </button>
+              </div>
+              <div class="panel-card">
+                <h3>Phân tích theo quiz</h3>
+                <div id="teacher-quiz-summary-list" class="chip-list">
+                  Chưa có quiz nào
+                </div>
+              </div>
+              <div class="panel-card">
+                <h3>Danh sách bài nộp</h3>
+                <div id="teacher-results-list" class="result-list">
+                  Chưa có học sinh nào nộp bài
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-teacher-support">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Hỗ trợ với Admin</h1>
+                  <p>Gửi yêu cầu hỗ trợ riêng cho quản trị viên</p>
+                </div>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab" data-view="teacher-settings">
+                  Cài đặt
+                </button>
+                <button class="dash-tab" data-view="teacher-library">
+                  Thư viện quiz
+                </button>
+                <button class="dash-tab" data-view="teacher-results">
+                  Học sinh làm quiz
+                </button>
+                <button class="dash-tab active" data-view="teacher-support">
+                  Hỗ trợ với Admin
+                </button>
+              </div>
+              <div class="panel-card">
+                <h3>Gửi yêu cầu hỗ trợ</h3>
+                <form id="teacher-support-form" class="form-grid">
+                  <input
+                    type="text"
+                    id="teacher-support-subject"
+                    placeholder="Chủ đề cần hỗ trợ"
+                    required
+                  />
+                  <textarea
+                    id="teacher-support-message"
+                    rows="4"
+                    placeholder="Mô tả vấn đề"
+                    required
+                  ></textarea>
+                  <button type="submit" class="primary-btn">Gửi yêu cầu</button>
+                </form>
+              </div>
+              <div class="panel-card">
+                <h3>Lịch sử hỗ trợ</h3>
+                <div id="support-log" class="result-list">
+                  Chưa có yêu cầu hỗ trợ
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-admin-teachers">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Quản trị viên</h1>
+                  <p id="admin-greeting"></p>
+                </div>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab active" data-view="admin-teachers">
+                  Giáo viên
+                </button>
+                <button class="dash-tab" data-view="admin-quizzes">Quiz</button>
+                <button class="dash-tab" data-view="admin-support">
+                  Yêu cầu hỗ trợ
+                </button>
+                <button class="dash-tab" data-view="admin-subjects">
+                  Môn học
+                </button>
+                <button class="dash-tab" data-view="admin-classes">Lớp</button>
+              </div>
+              <div class="panel-card">
+                <div id="admin-teachers-list" class="result-list">
+                  Chưa có giáo viên nào
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-admin-quizzes">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Quiz</h1>
+                </div>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab" data-view="admin-teachers">
+                  Giáo viên
+                </button>
+                <button class="dash-tab active" data-view="admin-quizzes">
+                  Quiz
+                </button>
+                <button class="dash-tab" data-view="admin-support">
+                  Yêu cầu hỗ trợ
+                </button>
+                <button class="dash-tab" data-view="admin-subjects">
+                  Môn học
+                </button>
+                <button class="dash-tab" data-view="admin-classes">Lớp</button>
+              </div>
+              <div class="panel-card">
+                <div id="admin-quizzes-list" class="result-list">
+                  Chưa có quiz nào
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-admin-support">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Yêu cầu hỗ trợ</h1>
+                </div>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab" data-view="admin-teachers">
+                  Giáo viên
+                </button>
+                <button class="dash-tab" data-view="admin-quizzes">Quiz</button>
+                <button class="dash-tab active" data-view="admin-support">
+                  Yêu cầu hỗ trợ
+                </button>
+                <button class="dash-tab" data-view="admin-subjects">
+                  Môn học
+                </button>
+                <button class="dash-tab" data-view="admin-classes">Lớp</button>
+              </div>
+              <div class="panel-card">
+                <div id="admin-support-list" class="result-list">
+                  Chưa có yêu cầu hỗ trợ
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-admin-subjects">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Môn học</h1>
+                </div>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab" data-view="admin-teachers">
+                  Giáo viên
+                </button>
+                <button class="dash-tab" data-view="admin-quizzes">Quiz</button>
+                <button class="dash-tab" data-view="admin-support">
+                  Yêu cầu hỗ trợ
+                </button>
+                <button class="dash-tab active" data-view="admin-subjects">
+                  Môn học
+                </button>
+                <button class="dash-tab" data-view="admin-classes">Lớp</button>
+              </div>
+              <div class="panel-card">
+                <h3>Quản lý môn học</h3>
+                <form id="admin-subject-form" class="inline-form">
+                  <input
+                    type="text"
+                    id="admin-subject-input"
+                    placeholder="Thêm môn học"
+                    required
+                  />
+                  <button type="submit" class="primary-btn">Thêm môn</button>
+                </form>
+                <div
+                  id="admin-subject-list"
+                  class="chip-list admin-chip-list"
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-view" id="view-admin-classes">
+            <div class="page-section">
+              <div class="page-title-row">
+                <div>
+                  <h1>Lớp</h1>
+                </div>
+              </div>
+              <div class="subnav">
+                <button class="dash-tab" data-view="admin-teachers">
+                  Giáo viên
+                </button>
+                <button class="dash-tab" data-view="admin-quizzes">Quiz</button>
+                <button class="dash-tab" data-view="admin-support">
+                  Yêu cầu hỗ trợ
+                </button>
+                <button class="dash-tab" data-view="admin-subjects">
+                  Môn học
+                </button>
+                <button class="dash-tab active" data-view="admin-classes">
+                  Lớp
+                </button>
+              </div>
+              <div class="panel-card">
+                <h3>Quản lý lớp</h3>
+                <form id="admin-class-form" class="inline-form">
+                  <input
+                    type="text"
+                    id="admin-class-input"
+                    placeholder="Thêm lớp"
+                    required
+                  />
+                  <button type="submit" class="primary-btn">Thêm lớp</button>
+                </form>
+                <div
+                  id="admin-class-list"
+                  class="chip-list admin-chip-list"
+                ></div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal-overlay hidden" id="student-quiz-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="student-modal-title">Làm quiz</h2>
+            <p id="student-modal-subtitle"></p>
+          </div>
+          <button type="button" class="icon-btn" id="close-student-modal">
+            ×
+          </button>
+        </div>
+
+        <p class="modal-note hidden" id="student-modal-note"></p>
+
+        <form id="student-access-form" class="form-grid">
+          <div class="input-group">
+            <input type="text" id="student-first-name" required />
+            <label>Nhập tên</label>
+          </div>
+          <div class="input-group">
+            <input type="text" id="student-last-name" required />
+            <label>Nhập họ</label>
+          </div>
+          <div class="input-group">
+            <input type="text" id="student-class" required />
+            <label>Nhập lớp</label>
+          </div>
+          <div id="student-quiz-code-group" class="input-group hidden">
+            <input type="text" id="student-quiz-code" readonly />
+            <label>Mã quiz</label>
+          </div>
+          <button type="submit" class="primary-btn">Bắt đầu quiz</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <img
+          src="./logotruong.jpg"
+          alt="Logo trường"
+          class="footer-logo"
+          width="5%"
+        />
+        <div class="footer-info">
+          <p><strong>Võ Sinh Hùng</strong></p>
+          <p>Lớp: 9/2</p>
+          <p>Trường THCS Phú Đức</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      window.SUPABASE_URL =
+        window.SUPABASE_URL || "https://ebakoslydcmsgvgpcjtr.supabase.co";
+      window.SUPABASE_ANON_KEY =
+        window.SUPABASE_ANON_KEY ||
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImViYWtvc2x5ZGNtc2d2Z3BjanRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwOTY2NDUsImV4cCI6MjA5MTY3MjY0NX0.eZW3LKjsW6Xh8hi_XJ2UU6-twoFb_x80cEJuVeUQb7Q";
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      if (window.supabase) {
+        console.log("✓");
+      } else {
+        console.warn("⚠");
+      }
+    </script>
+    <script src="./questions.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
